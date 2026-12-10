@@ -1,0 +1,48 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Logged in + email verified + email ends with @ac.bd (subdomain o cholbe, jemon ugrad.iiuc.ac.bd)
+    function verifiedInstitutionalUser() {
+      return request.auth != null
+        && request.auth.token.email_verified == true
+        && request.auth.token.email.lower().matches('.*@([a-z0-9-]+[.])*ac[.]bd');
+    }
+
+    function validNote(data) {
+      return data.keys().hasOnly(['title', 'content', 'userId', 'createdAt'])
+        && data.title is string && data.title.size() > 0 && data.title.size() <= 100
+        && data.content is string && data.content.size() > 0 && data.content.size() <= 3000
+        && data.userId is string
+        && data.createdAt is timestamp;
+    }
+
+    // Ekmatro collection: notes
+    match /notes/{noteId} {
+      // Shudhu nijer note porte parbe
+      allow read: if verifiedInstitutionalUser()
+        && resource.data.userId == request.auth.uid;
+
+      // Notun note: userId obosshoi nijer uid, createdAt server time
+      allow create: if verifiedInstitutionalUser()
+        && validNote(request.resource.data)
+        && request.resource.data.userId == request.auth.uid
+        && request.resource.data.createdAt == request.time;
+
+      // Edit: shudhu nijer note; userId ar createdAt bodlano jabe na
+      allow update: if verifiedInstitutionalUser()
+        && resource.data.userId == request.auth.uid
+        && validNote(request.resource.data)
+        && request.resource.data.userId == resource.data.userId
+        && request.resource.data.createdAt == resource.data.createdAt;
+
+      allow delete: if verifiedInstitutionalUser()
+        && resource.data.userId == request.auth.uid;
+    }
+
+    // Baki sob kichu bondho
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
