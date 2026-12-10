@@ -5,8 +5,8 @@ Students register with an **@ac.bd** email, confirm it through a verification li
 notes (create, list, edit, delete) stored in Firebase Firestore. Built for MP5-MP6, *Campus Workspace: React SPA,
 Authentication and Cloud Notes*.
 
-- Live app: `https://YOUR-APP.vercel.app` (replace after deployment)
-- GitHub: `https://github.com/YOUR-USERNAME/campus-workspace` (replace after pushing)
+- Live app: `https://campus-workspace-app.vercel.app` 
+- GitHub: `https://github.com/walidgenious2002-dot/campus-workspace` 
 
 ## Features
 
@@ -157,10 +157,10 @@ After a user clicks the verification link, the app calls `reload()` and `getIdTo
 
 ## Test checklist for the deployed app
 
-- [ ] Register with an `@ac.bd` address and receive the verification email
-- [ ] `gmail.com` or `x@evilac.bd` is rejected
-- [ ] Unverified user cannot open `/dashboard` or `/notes`
-- [ ] After clicking the link, "I have verified my email" opens the dashboard
-- [ ] Refresh keeps the user signed in
-- [ ] Create, edit and delete a note; the dashboard counts update
-- [ ] Sign out returns to the public pages and protected URLs redirect to `/login`
+- [x] Register with an `@ac.bd` address and receive the verification email
+- [x] `gmail.com` or `x@evilac.bd` is rejected
+- [x] Unverified user cannot open `/dashboard` or `/notes`
+- [x] After clicking the link, "I have verified my email" opens the dashboard
+- [x] Refresh keeps the user signed in
+- [x] Create, edit and delete a note; the dashboard counts update
+- [x] Sign out returns to the public pages and protected URLs redirect to `/login`

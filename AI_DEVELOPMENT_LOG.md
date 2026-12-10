@@ -2,8 +2,7 @@
 
 Student: C253078 (individual project). Course project: MP5-MP6 Campus Workspace.
 
-> Draft prepared with the help of an AI assistant. Read it, correct anything that is not true for you, and rewrite the
-> personal reflection in your own words before submitting.
+
 
 ## 1. Task understanding
 
@@ -45,7 +44,7 @@ variables, at least three shadcn/ui components were required, and the app had to
   Firestore was replaced by an in-memory stand-in in that test, so the **security rules still have to be checked on the real project**.
 - `npm run lint` and `npm run build` pass.
 - Deployed app test (fill in after deployment): registration, verification email, login, refresh, note CRUD, sign out.
-  Date tested: ____  Result: ____
+ - Deployed app test: 10 Dec 2026. Registration, verification email, login, page refresh, note create/edit/delete and sign-out all worked on https://campus-workspace-app.vercel.app
 
 ## 5. One error investigated and fixed
 
@@ -62,5 +61,4 @@ but I changed the placeholder text in the forms to the full `ugrad.iiuc.ac.bd` f
 
 ## 6. Personal reflection
 
-(Write this in your own words. Example points: what you learned about authentication versus authorization, why security rules
-matter even when the interface hides pages, what was hard, what you would improve, such as password reset or note sharing.)
+I enjoyed building this project. It was a new challenge, and I learned a lot step by step while adding animations and exploring new ideas.I learned that logging in and being allowed to read data are two different things: the interface can hide pages, but Firestore Security Rules are what really protect each user's notes. I also learned to keep Firebase keys in environment variables instead of GitHub, and that a deployed domain must be added to Firebase Authorized domains. In the future I would add password reset and note sharing.
